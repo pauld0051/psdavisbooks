@@ -134,3 +134,29 @@ document.addEventListener("DOMContentLoaded", function () {
   } // Close finalizeSetup
 }); // Close DOMContentLoaded
 // End of Newsletter Modal Script
+
+
+// ==========================================
+// SEO STRUCTURED DATA LOADER
+// ==========================================
+
+(() => {
+    if (document.getElementById("structured-data-loader")) {
+        return;
+    }
+
+    const script = document.createElement("script");
+
+    script.id = "structured-data-loader";
+    script.src = "/js/structured-data.js";
+    script.async = true;
+
+    script.onerror = () => {
+        console.warn("SEO structured data could not be loaded.");
+    };
+
+    document.head.appendChild(script);
+})();
+
+// End of SEO Structured Data Loader
+
