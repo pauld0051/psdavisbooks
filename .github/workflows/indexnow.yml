@@ -1,0 +1,222 @@
+name: IndexNow
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+      - "sitemap.xml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      SITE_URL: https://psdavisbooks.com
+      GH_TOKEN: ${{ github.token }}
+      BEFORE_SHA: ${{ github.event.before }}
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Wait for GitHub Pages deployment
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          for attempt in {1..40}; do
+            result=$(gh api \
+              "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment")][0]')
+
+            status=$(echo "$result" | jq -r '.status')
+            conclusion=$(echo "$result" | jq -r '.conclusion')
+
+            if [ "$status" = "completed" ]; then
+              if [ "$conclusion" = "success" ]; then
+                echo "GitHub Pages deployment successful."
+                exit 0
+              fi
+
+              echo "GitHub Pages deployment did not succeed."
+              exit 1
+            fi
+
+            echo "Checking deployment: attempt $attempt"
+            sleep 15
+          done
+
+          echo "Deployment could not be confirmed."
+          exit 1
+
+      - name: Submit URLs to IndexNow
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+          import json
+          import os
+          import re
+          import subprocess
+          import urllib.request
+          import urllib.error
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+
+          site = os.environ["SITE_URL"]
+          host = urlparse(site).netloc
+          manual = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+
+          # Find and verify an existing IndexNow key.
+          key = None
+
+          for file in sorted(Path(".").glob("*.txt")):
+              candidate = file.stem
+
+              if not re.fullmatch(r"[A-Za-z0-9-]{8,128}", candidate):
+                  continue
+
+              if file.read_text(encoding="utf-8-sig").strip() != candidate:
+                  continue
+
+              try:
+                  with urllib.request.urlopen(
+                      f"{site}/{file.name}", timeout=20
+                  ) as response:
+                      content = response.read().decode("utf-8-sig").strip()
+
+                  if content == candidate:
+                      key = candidate
+                      key_location = f"{site}/{file.name}"
+                      break
+
+              except (OSError, UnicodeError):
+                  continue
+
+          if not key:
+              raise SystemExit("No valid live IndexNow key file found.")
+
+          print("IndexNow key verified successfully.")
+
+          def sitemap_urls(xml):
+              root = ET.fromstring(xml)
+              urls = set()
+
+              for element in root.findall("{*}url/{*}loc"):
+                  url = (element.text or "").strip()
+                  parsed = urlparse(url)
+
+                  if parsed.scheme != "https" or parsed.netloc != host:
+                      raise SystemExit(f"Non-canonical sitemap URL: {url}")
+
+                  urls.add(url)
+
+              return urls
+
+          def page_path(url):
+              path = unquote(urlparse(url).path).lstrip("/")
+              return path or "index.html"
+
+          # Read the live sitemap.
+          with urllib.request.urlopen(
+              f"{site}/sitemap.xml", timeout=30
+          ) as response:
+              current = sitemap_urls(response.read())
+
+          if not current:
+              raise SystemExit("The live sitemap contains no URLs.")
+
+          if manual:
+              urls = current
+          else:
+              before = os.environ["BEFORE_SHA"]
+              after = os.environ["GITHUB_SHA"]
+
+              if not before or set(before) == {"0"}:
+                  urls = current
+              else:
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", "--no-renames",
+                       "-z", before, after]
+                  ).decode("utf-8").split("\0")
+
+                  old_xml = subprocess.check_output(
+                      ["git", "show", f"{before}:sitemap.xml"]
+                  )
+                  previous = sitemap_urls(old_xml)
+
+                  expected = sitemap_urls(
+                      Path("sitemap.xml").read_bytes()
+                  )
+
+                  if current != expected:
+                      raise SystemExit(
+                          "Live sitemap does not match deployed sitemap."
+                      )
+
+                  urls = current ^ previous
+
+                  if any(p.startswith("includes/") for p in changed):
+                      urls |= current
+                  else:
+                      urls |= {
+                          url for url in current | previous
+                          if page_path(url) in changed
+                      }
+
+          urls = sorted(urls)
+
+          if not urls:
+              print("No changed public URLs to submit.")
+              raise SystemExit(0)
+
+          print(f"Submitting {len(urls)} URLs:")
+
+          for url in urls:
+              print(url)
+
+          for start in range(0, len(urls), 10000):
+              payload = {
+                  "host": host,
+                  "key": key,
+                  "keyLocation": key_location,
+                  "urlList": urls[start:start + 10000]
+              }
+
+              request = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST"
+              )
+
+              try:
+                  with urllib.request.urlopen(
+                      request, timeout=30
+                  ) as response:
+                      status = response.status
+
+                  print(f"IndexNow HTTP status: {status}")
+
+                  if status == 200:
+                      print("Submission accepted successfully.")
+                  elif status == 202:
+                      print("Submission received. Key validation pending.")
+                  else:
+                      raise SystemExit(f"Unexpected response: {status}")
+
+              except urllib.error.HTTPError as error:
+                  print(f"IndexNow error: HTTP {error.code}")
+                  print(error.read().decode("utf-8", errors="replace"))
+                  raise SystemExit(1)
+          PYTHON
