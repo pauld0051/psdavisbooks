@@ -127,6 +127,7 @@ main {
     font-family: 'EB Garamond', serif;
 }
 
+.about-text h1,
 .about-text h2 {
     font-size: 2rem;
     margin-bottom: 1rem;
@@ -238,4 +239,12 @@ main {
     display: block;
     border-radius: 12px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* Main page headings: preserve former H2 appearance */
+main h1.page-heading {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
 }
