@@ -67,6 +67,7 @@ jobs:
           import os
           import re
           import subprocess
+          import time
           import urllib.request
           import urllib.error
           import xml.etree.ElementTree as ET
@@ -116,8 +117,10 @@ jobs:
                   url = (element.text or "").strip()
                   parsed = urlparse(url)
 
-                  if parsed.scheme != "https" or parsed.netloc != host:
-                      raise SystemExit(f"Non-canonical sitemap URL: {url}")
+                  if (parsed.scheme != "https" or parsed.netloc != host
+                          or parsed.query or parsed.fragment
+                          or not (parsed.path.endswith("/") or parsed.path.endswith(".html"))):
+                      raise ValueError(f"Non-canonical sitemap URL: {url}")
 
                   urls.add(url)
 
@@ -125,16 +128,31 @@ jobs:
 
           def page_path(url):
               path = unquote(urlparse(url).path).lstrip("/")
-              return path or "index.html"
+              return path + "index.html" if not path or path.endswith("/") else path
 
-          # Read the live sitemap.
-          with urllib.request.urlopen(
-              f"{site}/sitemap.xml", timeout=30
-          ) as response:
-              current = sitemap_urls(response.read())
+          # On a push, wait until the live sitemap matches the checked-out
+          # canonical sitemap. A Pages success can precede cache refresh.
+          expected = None if manual else sitemap_urls(Path("sitemap.xml").read_bytes())
+          current = None
+          for attempt in range(1, 7):
+              try:
+                  with urllib.request.urlopen(
+                      f"{site}/sitemap.xml", timeout=20
+                  ) as response:
+                      live = sitemap_urls(response.read())
+                  if not live:
+                      raise ValueError("The live sitemap contains no URLs.")
+                  if expected is not None and live != expected:
+                      raise ValueError("Live sitemap does not match deployed sitemap.")
+                  current = live
+                  break
+              except (OSError, ValueError, ET.ParseError) as error:
+                  print(f"Waiting for canonical sitemap ({attempt}/6): {error}")
+                  if attempt < 6:
+                      time.sleep(10)
 
-          if not current:
-              raise SystemExit("The live sitemap contains no URLs.")
+          if current is None:
+              raise SystemExit("Unable to confirm the live canonical sitemap.")
 
           if manual:
               urls = current
@@ -145,34 +163,31 @@ jobs:
               if not before or set(before) == {"0"}:
                   urls = current
               else:
-                  changed = subprocess.check_output(
-                      ["git", "diff", "--name-only", "--no-renames",
-                       "-z", before, after]
-                  ).decode("utf-8").split("\0")
-
-                  old_xml = subprocess.check_output(
-                      ["git", "show", f"{before}:sitemap.xml"]
-                  )
-                  previous = sitemap_urls(old_xml)
-
-                  expected = sitemap_urls(
-                      Path("sitemap.xml").read_bytes()
-                  )
-
-                  if current != expected:
-                      raise SystemExit(
-                          "Live sitemap does not match deployed sitemap."
+                  try:
+                      changed = subprocess.check_output(
+                          ["git", "diff", "--name-only", "--no-renames",
+                           "-z", before, after]
+                      ).decode("utf-8").split("\0")
+                      old_xml = subprocess.check_output(
+                          ["git", "show", f"{before}:sitemap.xml"]
                       )
-
-                  urls = current ^ previous
-
-                  if any(p.startswith("includes/") for p in changed):
-                      urls |= current
+                      previous = sitemap_urls(old_xml)
+                  except (subprocess.CalledProcessError, ValueError, ET.ParseError) as error:
+                      # One-time recovery when migrating a legacy sitemap
+                      # (e.g. www or extensionless URLs). Never submit obsolete
+                      # aliases belonging to another host.
+                      print(f"Previous sitemap unavailable or non-canonical: {error}")
+                      print("Submitting the current canonical sitemap once.")
+                      urls = current
                   else:
-                      urls |= {
-                          url for url in current | previous
-                          if page_path(url) in changed
-                      }
+                      urls = current ^ previous
+                      if any(p.startswith("includes/") for p in changed):
+                          urls |= current
+                      else:
+                          urls |= {
+                              url for url in current | previous
+                              if page_path(url) in changed
+                          }
 
           urls = sorted(urls)
 
