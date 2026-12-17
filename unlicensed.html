@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English:ital@0;1&family=Julius+Sans+One&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=MedievalSharp&family=Uncial+Antiqua&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
 
     <!-- Scripts -->
@@ -51,7 +51,7 @@
         <!-- Dynamic Header Include -->
         <div data-include="includes/header.html"></div>
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <section class="hero">
                 <h1>Melanie Klegerman Fersko</h1>
                 <p>Author of <em>Unlicensed (Aeaura Saga Book 2)</em></p>
@@ -63,7 +63,7 @@
                         <source srcset="images/books/unlicensed/unlicensed.webp" type="image/webp">
                         <source srcset="images/books/unlicensed/unlicensed.jpeg" type="image/jpeg">
                         <img src="images/books/unlicensed/unlicensed.jpeg"
-                            alt="Book cover of Unlicensed by Melanie Klegerman Fersko" class="intro-cover">
+                            alt="Book cover of Unlicensed by Melanie Klegerman Fersko" class="intro-cover" decoding="async" width="1204" height="1800">
                     </picture>
             
                     <div class="book-links">
@@ -122,13 +122,13 @@
                 <p>Sign up to get quarterly updates, sneak peeks, and early access to new releases. No spam, ever.</p>
 
                 <form id="form"
-                    action="https://script.google.com/macros/s/AKfycbyam0Yw8hOkFvpujNLEvxrRsQECv-RlinVjtGUmbi2ySVEi4HWw_tUYwjzaxX_TficuSg/exec"
-                    method="POST" target="_blank" class="newsletter-form">
-                    <input type="email" name="email" placeholder="Your email address" required>
+                    action="https://script.google.com/macros/s/AKfycbztCG8lc7mWzByafI7KwfCI9ljuoHRTmL0R7Sa1ZOXctc0sWeXkTV0zjdGv6KqCRos0xA/exec"
+                    method="POST" class="newsletter-form">
+                    <input type="email" name="email" placeholder="Your email address" required aria-label="Email address" autocomplete="email">
 
                     <label class="checkbox-label">
                         <input type="checkbox" name="consent" value="Yes" required>
-                        I agree to the <a href="/privacy-policy.html" target="_blank">privacy policy</a>
+                        I agree to receive the newsletter and have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>
                     </label>
                     <button type="submit" class="newsletter-button">
                         <span class="button-text">Subscribe</span>

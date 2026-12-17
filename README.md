@@ -15,7 +15,7 @@ This is the official website for P. S. Davis, built entirely from scratch using 
 This site serves as a digital home for my fantasy works, with a strong emphasis on reader experience, author authenticity, and data privacy.
 
 - **All works are original and copyrighted.**
-- There are **no ads**, **no trackers**, and **no cookies**.
+- The site uses no author-operated advertising networks or analytics. Third-party hosting, fonts, forms and retailer services have their own privacy practices.
 - The design philosophy is minimal, fast-loading, and distraction-free.
 
 Feel free to explore the site and its features. If you're interested in using the design approach, want to know more about the works listed, or need help adapting similar techniques for your own project, you're welcome to get in touch.

@@ -19,14 +19,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://psdavisbooks.com/maps.html" />
     <link rel="canonical" href="https://psdavisbooks.com/maps.html" />
-    <meta property="og:image" content="https://psdavisbooks.com/images/Teloshka_image.png" />
+    <meta property="og:image" content="https://psdavisbooks.com/images/Teloshka-social.jpg" />
     
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Fantasy Map of Teloshka | P. S. Davis" />
     <meta name="twitter:description"
         content="See the full fantasy map behind The Seeker’s Wrath and grab your own copy. Teloshka awaits." />
-    <meta name="twitter:image" content="https://psdavisbooks.com/images/Teloshka_image.png" />
+    <meta name="twitter:image" content="https://psdavisbooks.com/images/Teloshka-social.jpg" />
 
     <!-- Favicon (Optional, replace with your icon) -->
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English:ital@0;1&family=Julius+Sans+One&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=MedievalSharp&family=Uncial+Antiqua&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
 
 
@@ -51,7 +51,7 @@
     <div class="wrapper">
         <!-- Dynamic Header Include -->
         <div data-include="includes/header.html"></div>
-        <main>
+        <main id="main-content" tabindex="-1">
             <div class="scroll-banner">
                 <a href="https://www.redbubble.com/shop/ap/169998340?ref=studio-promote" target="_blank" rel="noopener noreferrer">
                     Buy a print of this map as a poster, desk mat, or throw blanket at Redbubble →
@@ -62,7 +62,7 @@
                 <p>Explore the lands of The Seeker’s Wrath and The Essence Wars. Click the map to view it in full size.</p>
             
                 <div class="map-container">
-                    <img src="images/Teloshka_image.png" alt="Map of Teloshka" class="clickable-map" onclick="openFullscreen(this)">
+                    <a id="open-map" href="images/Teloshka_image.png" target="_blank" rel="noopener" aria-label="Open full-resolution map of Teloshka"><img src="images/Teloshka_image.webp" alt="Map of Teloshka" class="clickable-map" decoding="async" width="1800" height="1149"></a><p><a href="images/Teloshka_image.png" target="_blank" rel="noopener">View or save the full-resolution map</a></p>
                 </div>
             
                 <div class="map-links">
@@ -78,13 +78,13 @@
                 <p>Sign up to get quarterly updates, sneak peeks, and early access to new releases. No spam, ever.</p>
             
                 <form id="form"
-                    action="https://script.google.com/macros/s/AKfycbyam0Yw8hOkFvpujNLEvxrRsQECv-RlinVjtGUmbi2ySVEi4HWw_tUYwjzaxX_TficuSg/exec"
-                    method="POST" target="_blank" class="newsletter-form">
-                    <input type="email" name="email" placeholder="Your email address" required>
+                    action="https://script.google.com/macros/s/AKfycbztCG8lc7mWzByafI7KwfCI9ljuoHRTmL0R7Sa1ZOXctc0sWeXkTV0zjdGv6KqCRos0xA/exec"
+                    method="POST" class="newsletter-form">
+                    <input type="email" name="email" placeholder="Your email address" required aria-label="Email address" autocomplete="email">
             
                     <label class="checkbox-label">
                         <input type="checkbox" name="consent" value="Yes" required>
-                        I agree to the <a href="/privacy-policy.html" target="_blank">privacy policy</a>
+                        I agree to receive the newsletter and have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>
                     </label>
                     <button type="submit" class="newsletter-button">
                         <span class="button-text">Subscribe</span>

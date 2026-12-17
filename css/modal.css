@@ -1,5 +1,5 @@
 /* Modal Base */
-.modal {
+#sneakModal {
     display: none;
     position: fixed;
     z-index: 1000;
@@ -13,7 +13,7 @@
 }
 
 /* Content Box */
-.modal-content {
+#sneakModal .modal-content {
     margin: auto;
     padding: 1rem;
     background-color: #1a1a1a;
@@ -31,7 +31,7 @@
 }
 
 /* Image */
-.modal-image {
+#sneakModal .modal-image {
     display: block;
     max-width: 100%;
     max-height: 600px;
@@ -75,7 +75,7 @@
     background-color: #b89c2c;
 }
 
-.modal-arrows {
+#sneakModal .modal-arrows {
     position: absolute;
     bottom: 20px;
     left: 50%;
@@ -100,3 +100,5 @@
 .arrow:hover {
     color: #ffd700;
 }
+.close-btn, .arrow { background:transparent; border:0; }
+#sneakModal .modal-content { min-height: min(700px, 85vh); }

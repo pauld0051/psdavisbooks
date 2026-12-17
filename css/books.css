@@ -210,3 +210,4 @@ main {
         justify-content: center;
     }
 }
+@media (max-width: 500px) { .intro { padding: 1rem; } .intro-text { min-width: 0; } .intro-left { flex-basis: 100%; } }

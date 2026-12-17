@@ -40,31 +40,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English:ital@0;1&family=Julius+Sans+One&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=MedievalSharp&family=Uncial+Antiqua&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
 
     <!-- Scripts -->
 
     <title>P. S. Davis | The Seeker's Wrath</title>
+<link rel="stylesheet" href="css/catalogue.css">
 </head>
 <body>
     <div class="wrapper">
         <!-- Dynamic Header Include -->
         <div data-include="includes/header.html"></div>
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <section class="hero">
-                <h1>P. S. Davis</h1>
-                <p>Author of <em>The Seeker’s Wrath</em></p>
+                <h1>The Seeker&#x27;s Wrath</h1>
+                <p>By P. S. Davis · Prequel novel</p>
             </section>
 
             <section class="intro">
                 <div class="intro-left">
                     <img src="images/books/the-seekers-wrath/Paul_Davis_ebook(1).jpg"
                         alt="Book cover of The Seeker’s Wrath by P. S. Davis showing dramatic fantasy artwork"
-                        class="intro-cover">
+                        class="intro-cover" decoding="async" width="1000" height="1500">
 
                     <div class="book-links">
+                        <a class="catalogue-retailer" href="https://books2read.com/theSeekersWrath" target="_blank" rel="noopener noreferrer">Choose your retailer</a>
                         <a class="buy-button pre-order-btn" href="https://www.amazon.com/dp/B0F84GQY3T?ref_=ast_author_mpb" target="_blank"
                             rel="noopener noreferrer">
                             Order
@@ -171,16 +173,16 @@
                         <button class="preview-btn" id="openModalBtn">Sneak Preview</button>
                     </div>
                     <!-- Modal -->
-                    <div id="sneakModal" class="modal">
+                    <div id="sneakModal" class="modal" role="dialog" aria-modal="true" aria-label="Sneak preview artwork">
                         <div class="modal-content">
-                            <span class="close-btn" id="closeModalBtn">&times;</span>
+                            <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close preview">&times;</button>
                     
-                        <img id="modalImage" src="images/books/the-seekers-wrath/Deyra-(1).webp" alt="Deyra Quote Preview"
-                            class="modal-image" />
+                        <img id="modalImage" alt="Deyra Quote Preview"
+                            class="modal-image" loading="lazy" decoding="async" width="1800" height="1334">
                     
                             <div class="modal-arrows">
-                                <span id="prevImage" class="arrow">&#10094;</span> <!-- Left arrow -->
-                                <span id="nextImage" class="arrow">&#10095;</span> <!-- Right arrow -->
+                                <button type="button" id="prevImage" class="arrow" aria-label="Previous artwork">&#10094;</button> <!-- Left arrow -->
+                                <button type="button" id="nextImage" class="arrow" aria-label="Next artwork">&#10095;</button> <!-- Right arrow -->
                             </div>
                         </div>
                     </div>
@@ -192,13 +194,13 @@
                 <p>Sign up to get quarterly updates, sneak peeks, and early access to new releases. No spam, ever.</p>
             
                 <form id="form"
-                    action="https://script.google.com/macros/s/AKfycbyam0Yw8hOkFvpujNLEvxrRsQECv-RlinVjtGUmbi2ySVEi4HWw_tUYwjzaxX_TficuSg/exec"
-                    method="POST" target="_blank" class="newsletter-form">
-                    <input type="email" name="email" placeholder="Your email address" required>
+                    action="https://script.google.com/macros/s/AKfycbztCG8lc7mWzByafI7KwfCI9ljuoHRTmL0R7Sa1ZOXctc0sWeXkTV0zjdGv6KqCRos0xA/exec"
+                    method="POST" class="newsletter-form">
+                    <input type="email" name="email" placeholder="Your email address" required aria-label="Email address" autocomplete="email">
             
                     <label class="checkbox-label">
                         <input type="checkbox" name="consent" value="Yes" required>
-                        I agree to the <a href="/privacy-policy.html" target="_blank">privacy policy</a>
+                        I agree to receive the newsletter and have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>
                     </label>
                     <button type="submit" class="newsletter-button">
                         <span class="button-text">Subscribe</span>

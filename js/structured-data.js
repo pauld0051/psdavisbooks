@@ -6,7 +6,7 @@
     const authorId = `${site}/#author`;
     const websiteId = `${site}/#website`;
 
-    const page = window.location.pathname.split("/").pop() || "index.html";
+    let page;
 
     // Homepage has its own static structured data.
     // Do not add structured data to utility pages.
@@ -19,9 +19,7 @@
       "footer.html",
     ];
 
-    if (excludedPages.includes(page)) {
-      return;
-    }
+    
 
     // Prevent duplicate structured data.
 
@@ -50,6 +48,12 @@
     }
 
     const pageUrl = canonicalUrl.href;
+    page = canonicalUrl.pathname.split("/").pop() || "index.html";
+    if (excludedPages.includes(page)) return;
+    // Static JSON-LD is authoritative where present.
+    if ([...document.querySelectorAll('script[type="application/ld+json"]')].some(tag => {
+      try { JSON.parse(tag.textContent); return true; } catch { return false; }
+    })) return;
 
     // AUTHOR INFORMATION
 
@@ -91,11 +95,13 @@
 
       "the-essence-wars-book-two.html": {
         name: "The Anvil and the Throne",
+        datePublished: "2026-09-30",
         isPartOf: essenceWars,
       },
 
       "the-white-beast-of-trie.html": {
         name: "The White Beast of Trie",
+        datePublished: "2026-03-25",
       },
     };
 
@@ -226,6 +232,10 @@
       return;
     }
 
+    const image = document.querySelector('meta[property="og:image"]')?.content;
+    if (image && /^(Book|BlogPosting|Article)$/.test(schema["@type"])) schema.image = image;
+    const published = document.querySelector('meta[property="article:published_time"]')?.content;
+    if (published && !Number.isNaN(Date.parse(published)) && /^(BlogPosting|Article)$/.test(schema["@type"])) schema.datePublished = published;
     // Include the existing SEO description.
 
     if (description) {

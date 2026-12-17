@@ -47,7 +47,7 @@
     <div class="wrapper">
         <div data-include="includes/header.html"></div>
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <section class="hero">
                 <h1>J. D. Mercer</h1>
                 <p>Author of <em>Shadow State</em></p>
@@ -59,7 +59,7 @@
                         <source srcset="images/books/Shadow-State/shadow_state.webp" type="image/webp">
                         <source srcset="images/books/Shadow-State/shadow_state.png" type="image/png">
                         <img src="images/books/Shadow-State/shadow_state.png" alt="Book cover of Shadow State by J. D. Mercer"
-                            class="intro-cover">
+                            class="intro-cover" decoding="async" width="1165" height="1800">
                     </picture>
 
                     <div class="book-links">
@@ -110,12 +110,12 @@
                 <p>Get quarterly updates, sneak peeks, and early access to new releases. No spam, ever.</p>
 
                 <form id="form"
-                    action="https://script.google.com/macros/s/AKfycbyam0Yw8hOkFvpujNLEvxrRsQECv-RlinVjtGUmbi2ySVEi4HWw_tUYwjzaxX_TficuSg/exec"
-                    method="POST" target="_blank" class="newsletter-form">
-                    <input type="email" name="email" placeholder="Your email address" required>
+                    action="https://script.google.com/macros/s/AKfycbztCG8lc7mWzByafI7KwfCI9ljuoHRTmL0R7Sa1ZOXctc0sWeXkTV0zjdGv6KqCRos0xA/exec"
+                    method="POST" class="newsletter-form">
+                    <input type="email" name="email" placeholder="Your email address" required aria-label="Email address" autocomplete="email">
                     <label class="checkbox-label">
                         <input type="checkbox" name="consent" value="Yes" required>
-                        I agree to the <a href="/privacy-policy.html" target="_blank">privacy policy</a>
+                        I agree to receive the newsletter and have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>
                     </label>
                     <button type="submit" class="newsletter-button">
                         <span class="button-text">Subscribe</span>

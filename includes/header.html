@@ -31,27 +31,28 @@
 
 <div class="logo-and-toggle">
     <a href="/">
-        <img src="images/psdavis_vit.png" alt="P. S. Davis logo, click to return to homepage" class="site-logo" />
+        <img src="images/psdavis_vit.png" alt="P. S. Davis logo, click to return to homepage" class="site-logo" decoding="async" width="523" height="121">
     </a>
 
-    <div class="nav-toggle" id="navToggle" role="button" aria-label="Toggle navigation">
-        <i class="fas fa-bars"></i>
-    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNav">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
 </div>
 
 
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <ul>
             <li><a href="/">Home</a></li>
             <li class="dropdown">
-                <a href="#">Books <span class="dropdown-arrow">▼</span></a>
-                <ul class="dropdown-menu">
-                    <li><a href="#">All Books</a></li>
+                <button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="books-menu">Books <span class="dropdown-arrow" aria-hidden="true">▾</span></button>
+                <ul class="dropdown-menu" id="books-menu">
+                    <li><a href="books.html">All Books by P. S. Davis</a></li>
                     <li><a href="maps.html">Map of Teloshka</a></li>
                     <li><a href="the-seekers-wrath.html">The Seeker’s Wrath</a></li>
                     <li><a href="the-essence-wars-book-one.html">An Envious God - The Essence Wars</a></li>
                     <li><a href="the-white-beast-of-trie.html">The White Beast of Trie - The Essence Wars</a></li>
                     <li><a href="the-essence-wars-book-two.html">The Anvil and the Throne - The Essence Wars</a></li>
+                    <li class="guest-book-label">Guest authors</li>
                     <li><a href="blood-revenge.html">Blood Revenge - Finn Sparks</a></li>
                     <li><a href="gate-in-the-shadows.html">Gate In The Shadows - Nigel Code</a></li>
                     <li><a href="unlicensed.html">Unlicensed - Melanie Fersko</a></li>
@@ -61,8 +62,8 @@
                 </ul>
             </li>
             <li class="dropdown">
-                <a href="#">News <span class="dropdown-arrow">▼</span></a>
-                <ul class="dropdown-menu">
+                <button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="news-menu">News <span class="dropdown-arrow" aria-hidden="true">▾</span></button>
+                <ul class="dropdown-menu" id="news-menu">
                     <li class="dropdown-top-link"><a href="news.html">News</a></li>
                     <li><a href="newsletter-sep-2026.html">Sep 2026 Newsletter</a></li>
                     <li><a href="newsletter-aug-2026.html">Aug 2026 Newsletter</a></li>
@@ -75,7 +76,7 @@
             <li><a href="events.html">Events</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="#" id="open-newsletter-modal">Join the List</a></li>
+            <li><a href="news.html#form" id="open-newsletter-modal">Join the List</a></li>
             <li><a href="shop.html">Shop</a></li>
         </ul>
     </nav>

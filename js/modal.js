@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const prevBtn = document.getElementById("prevImage");
   const nextBtn = document.getElementById("nextImage");
 
+  if (!modal || !openBtn || !closeBtn || !modalImage || !prevBtn || !nextBtn) return;
   // Detect WebP support
   function supportsWebP(callback) {
     const img = new Image();
@@ -30,26 +31,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateModalImage(index) {
       modalImage.src = images[index];
+      modalImage.alt = ["Deyra artwork", "The Seeker’s Wrath artwork", "Saylong grieving artwork", "Alternate Deyra artwork"][index];
     }
 
     openBtn.addEventListener("click", () => {
       modal.style.display = "block";
       updateModalImage(currentIndex);
+      closeBtn.focus();
     });
 
     closeBtn.addEventListener("click", () => {
-      modal.style.display = "none";
+      if (modal.style.display === "block") { modal.style.display = "none"; openBtn.focus(); }
     });
 
     window.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && modal.style.display === "block") {
+        const controls = [closeBtn, prevBtn, nextBtn];
+        if (e.shiftKey && document.activeElement === controls[0]) { e.preventDefault(); controls[2].focus(); }
+        else if (!e.shiftKey && document.activeElement === controls[2]) { e.preventDefault(); controls[0].focus(); }
+      }
       if (e.key === "Escape") {
-        modal.style.display = "none";
+        if (modal.style.display === "block") { modal.style.display = "none"; openBtn.focus(); }
       }
     });
 
     window.addEventListener("click", (e) => {
       if (e.target === modal) {
-        modal.style.display = "none";
+        if (modal.style.display === "block") { modal.style.display = "none"; openBtn.focus(); }
       }
     });
 

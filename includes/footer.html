@@ -28,27 +28,27 @@
         </a>
     </div>
 
-    <p>&copy; <span id="copyright-year"></span> P. S. Davis. All rights reserved. This site is 100% cookie-free, ad-free,
-        and tracker-free.</p>
+    <p>&copy; <span id="copyright-year"></span> P. S. Davis. All rights reserved. No advertising networks or author-operated analytics. See the privacy policy for third-party services.</p>
     <p>
         <a href="privacy-policy.html" class="privacy-policy">
-            privacy-policy
+            Privacy policy
         </a>
         <a id="email-icon-wrapper" class="mail-icon"></a>
     </p>
 
-    <div id="newsletter-modal" class="modal hidden">
+    <p id="newsletter-signup-footer"><a href="news.html">Newsletter and updates</a></p>
+    <div id="newsletter-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="newsletter-modal-title">
         <div class="modal-content">
-            <button class="modal-close" id="close-newsletter-modal">&times;</button>
-            <h2>Join the Newsletter</h2>
+            <button class="modal-close" id="close-newsletter-modal" type="button" aria-label="Close newsletter form">&times;</button>
+            <h2 id="newsletter-modal-title">Join the Newsletter</h2>
             <p>Get quarterly updates, sneak peeks, and early access to new releases.</p>
             <form id="modal-form"
-                action="https://script.google.com/macros/s/AKfycbyam0Yw8hOkFvpujNLEvxrRsQECv-RlinVjtGUmbi2ySVEi4HWw_tUYwjzaxX_TficuSg/exec"
+                action="https://script.google.com/macros/s/AKfycbztCG8lc7mWzByafI7KwfCI9ljuoHRTmL0R7Sa1ZOXctc0sWeXkTV0zjdGv6KqCRos0xA/exec"
                 method="POST" class="newsletter-form">
-                <input type="email" name="email" placeholder="Your email address" required>
+                <input type="email" name="email" placeholder="Your email address" required aria-label="Email address" autocomplete="email">
                 <label class="checkbox-label">
                     <input type="checkbox" name="consent" value="Yes" required>
-                    I agree to the <a href="/privacy-policy.html" target="_blank">privacy policy</a>
+                    I agree to receive the newsletter and have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>
                 </label>
                 <button type="submit">Subscribe</button>
                 <div id="newsletter-spinner" class="spinner hidden" aria-hidden="true"></div>

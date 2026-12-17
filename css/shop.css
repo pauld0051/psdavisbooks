@@ -12,6 +12,8 @@ main {
 
     background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
         url('../images/texture_2.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+        image-set(url('../images/texture_2.webp') type('image/webp'), url('../images/texture_2.png') type('image/png'));
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -232,3 +234,4 @@ main {
 .blog-photo-credit a:hover {
     text-decoration: underline;
 }
+main { width: min(94%, 1180px); }

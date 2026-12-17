@@ -3,6 +3,7 @@
     justify-content: center;
     align-items: center;
     background: url('../images/fire-texture.png') no-repeat center center;
+    background: image-set(url('../images/fire-texture.webp') type('image/webp'), url('../images/fire-texture.png') type('image/png')) no-repeat center center;
     background-size: cover;
     padding: 0;
     margin-top: -2.5rem;
@@ -34,6 +35,8 @@
     box-sizing: border-box;
     background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(30, 0, 0, 0.8)),
         url('../images/fire-texture.png') center center / cover no-repeat;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(30, 0, 0, 0.8)),
+        image-set(url('../images/fire-texture.webp') type('image/webp'), url('../images/fire-texture.png') type('image/png')) center center / cover no-repeat;
     border-radius: 12px;
     padding: 2rem;
 }
@@ -263,6 +266,8 @@
     padding: 2rem 1rem;
     background: linear-gradient(rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.95)),
         url('../images/texture_3.png');
+    background: linear-gradient(rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.95)),
+        image-set(url('../images/texture_3.webp') type('image/webp'), url('../images/texture_3.png') type('image/png'));
     background-size: cover;
     background-position: center;
     margin-top: 2rem;

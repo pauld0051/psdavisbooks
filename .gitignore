@@ -1,0 +1,10 @@
+# Local build artefacts and operating-system files
+node_modules/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.zip
+.env
+.env.*
